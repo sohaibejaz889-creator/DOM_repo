@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html charset="UTF-8">
+    <head>
+        <title>DOM Manipulation</title>
+    
+     <style> 
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 20px; 
+      background-color: #636262; 
+    } 
+    h1 {
+        color:rgb(87, 84, 84);
+    }
+     h2 { 
+      color: #7e7b7b; 
+    } 
+       .night {
+      background-color: #222;
+      color: #fff;
+    }
+
+    .day {
+      background-color: #fff;
+      color: #000;
+    }
+       ul {
+      list-style-type: circle;
+    }
+
+    .color-switcher button {
+      width: 90px;
+    }
+
+
+    button { 
+      margin: 5px; 
+      padding: 8px 12px; 
+      cursor: pointer; 
+      background-color: #565a5e; 
+      color: white; 
+      border: none; 
+      border-radius: 4px; 
+    } 
+    button:hover { 
+      background-color: #005c99; 
+    } 
+    .box { 
+      padding: 10px; 
+      margin: 10px 0; 
+      background-color: rgb(245, 240, 240); 
+      border: 2px solid #1d1c1c;
+      
+    }
+    </style>
+    </head>
+    <body>
+        <div class="box">
+        <h1>Change Paragraph</h1>
+        <p id="para"> Dont watch the clock;do what it does.keep going"!</p>
+        <button onclick="change()">Change</button>
+        </div>
+        <div class="box">
+            <h2>List Item</h2>
+            <ul id="hobbiesList"></ul>
+            <li>Reading</li>
+            <li>Cooking</li>
+            <li>Sketching</li>
+            <button onclick="addHobby()">Add Hobby</button>
+            <button onclick="clearList()">Remove All</button>
+        </div>
+        <div class="box">
+            <h2>Color switcher</h2>
+          <div class="color-switcher">
+    <button onclick="changeColor('pink')">Pink</button>
+    <button onclick="changeColor('darkcyan')">DarkCyan</button>
+    <button onclick="changeColor('purple')">Purple</button>
+  </div>
+        </div>
+          <!-- 4. Theme Toggle -->
+           <div class="box">
+  <h2>Theme Changer</h2>
+  <button onclick="toggleTheme()">Toggle Day/Night Mode</button>
+           </div>
+
+  
+        <script>
+        
+function change() {
+const para = document.getElementById("para");
+para.innerText="Keep your eyes on the stars, and your feet on the ground ";
+}
+let hobbyCount=1;
+function addHobby(){
+    const ul=document.getElementById("hobbiesList")
+      const li = document.createElement("li"); 
+      li.textContent ="New Hobby" +hobbycount++;
+      ul.appendChild(li); 
+
+      // 🔹 Clear all list items from the fruits list 
+    function clearList() { 
+      const list = document.getElementById("hobbiesList"); 
+      list.innerHTML = ""; 
+    } 
+    function changeColor(color){
+        document.body.style.backgroundColor=color;
+    }
+      // 4. Theme toggler
+    function toggleTheme() {
+      const body = document.body;
+      if (body.classList.contains("day")) {
+        body.classList.replace("day", "night");
+      } else {
+        body.classList.replace("night", "day");
+      }
+    }
+     function clearHobbies() {
+      const ul = document.getElementById("hobbyList");
+      ul.innerHTML = '';
+    }
+    </script>
+    
+    
